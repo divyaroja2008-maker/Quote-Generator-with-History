@@ -10,10 +10,18 @@ DATABASE = "quotes.db"
 API_URL = "https://dummyjson.com/quotes/random"
 
 
-# Create database and table
+# Allow GitHub Pages to communicate with Render
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    return response
+
+
+# Create database table
 def init_db():
     conn = sqlite3.connect(DATABASE)
-
     conn.execute("""
         CREATE TABLE IF NOT EXISTS quotes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -23,17 +31,15 @@ def init_db():
             UNIQUE(text, author)
         )
     """)
-
     conn.commit()
     conn.close()
 
 
-# IMPORTANT: Initialize database when app loads
-# This works with both local Flask and Render Gunicorn
+# Initialize database for Render
 init_db()
 
 
-# Get latest 10 quotes
+# Get the latest 10 saved quotes
 def get_history():
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
@@ -46,25 +52,23 @@ def get_history():
     """).fetchall()
 
     conn.close()
-
     return [dict(row) for row in rows]
 
 
-# Home page
+# Homepage for local Flask application
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# Fetch random quote
+# Generate and save a random quote
 @app.route("/api/quote", methods=["POST"])
 def fetch_quote():
     try:
-        response = requests.get(API_URL, timeout=5)
+        response = requests.get(API_URL, timeout=10)
         response.raise_for_status()
 
         data = response.json()
-
         quote = data.get("quote")
         author = data.get("author")
 
@@ -121,12 +125,17 @@ def fetch_quote():
         }), 500
 
 
-# History API
-@app.route("/api/history")
+# Display quote history
+@app.route("/api/history", methods=["GET"])
 def history():
-    return jsonify({
-        "history": get_history()
-    })
+    try:
+        return jsonify({"history": get_history()})
+
+    except sqlite3.Error:
+        return jsonify({
+            "history": [],
+            "message": "Unable to load quote history."
+        }), 500
 
 
 if __name__ == "__main__":
