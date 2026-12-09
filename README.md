@@ -1,6 +1,6 @@
 ## 🌐 Live Demo
 
-[Click here to open my project](https://quote-generator-with-history-voj8.onrender.com)
+# [Quote-Generator-with-History](https://quote-generator-with-history-voj8.onrender.com)
 # Quote Generator with History
 
 ## About
