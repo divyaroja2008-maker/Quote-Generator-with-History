@@ -28,6 +28,11 @@ def init_db():
     conn.close()
 
 
+# IMPORTANT: Initialize database when app loads
+# This works with both local Flask and Render Gunicorn
+init_db()
+
+
 # Get latest 10 quotes
 def get_history():
     conn = sqlite3.connect(DATABASE)
@@ -101,7 +106,7 @@ def fetch_quote():
             "history": get_history()
         })
 
-    except (requests.RequestException, ValueError) as error:
+    except (requests.RequestException, ValueError):
         return jsonify({
             "success": False,
             "message": "Unable to fetch a quote right now. Please try again.",
@@ -125,5 +130,4 @@ def history():
 
 
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
