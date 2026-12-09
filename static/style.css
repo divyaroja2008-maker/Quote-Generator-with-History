@@ -1,0 +1,153 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 35px 15px;
+    color: #333;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.quote-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    margin-bottom: 35px;
+}
+
+.quote-icon {
+    font-size: 70px;
+    color: #764ba2;
+    line-height: 1;
+}
+
+#quote-text {
+    font-size: 23px;
+    line-height: 1.6;
+    margin: 15px 0;
+    color: #444;
+}
+
+#quote-author {
+    color: #764ba2;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #764ba2;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #56317d;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.history-section {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.history-section h2 {
+    color: #764ba2;
+}
+
+.subtitle {
+    color: #777;
+    margin: 8px 0 20px;
+}
+
+.history-item {
+    padding: 18px;
+    border-left: 4px solid #764ba2;
+    background: #f7f5fc;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.history-item p {
+    line-height: 1.5;
+}
+
+.history-item h4 {
+    color: #764ba2;
+    margin-top: 8px;
+}
+
+.history-item small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+}
+
+.empty-history {
+    color: #777;
+    padding: 15px 0;
+}
+
+footer {
+    text-align: center;
+    color: white;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    #quote-text {
+        font-size: 19px;
+    }
+
+    .quote-card,
+    .history-section {
+        padding: 25px 18px;
+    }
+}

@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator with History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>✨ Quote Generator</h1>
+            <p>Discover inspiration, one quote at a time.</p>
+        </header>
+
+        <main>
+            <section class="quote-card">
+                <div class="quote-icon">“</div>
+
+                <p id="quote-text">
+                    Click the button to discover an inspiring quote!
+                </p>
+
+                <h3 id="quote-author">— Quote Author</h3>
+
+                <button id="generate-btn" onclick="generateQuote()">
+                    Generate New Quote
+                </button>
+
+                <p id="message" role="status"></p>
+            </section>
+
+            <section class="history-section">
+                <h2>📚 Quote History</h2>
+                <p class="subtitle">Your last 10 saved quotes</p>
+
+                <div id="history-list">
+                    <p>Loading history...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Quote Generator with History | Built with Flask & SQLite</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
